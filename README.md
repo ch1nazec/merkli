@@ -3,7 +3,7 @@ whenever possible I'll type changes and arhitecture here.
 
 The approximately architecture of the project.
 
-"""
+```
 app/
 ├── domain/                  # Domain layer: pure business logic, no external dependencies
 │   ├── entities/            # User, Chat, Message, ChatMember
@@ -21,4 +21,4 @@ app/
 │   ├── database/            # SQLAlchemy models + Repository implementations
 │   └── cache/               # Redis client (online status, message routing)
 └── main.py
-"""
+```
