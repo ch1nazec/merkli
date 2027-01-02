@@ -19,6 +19,7 @@ class User(Base):
                                         )
 
     is_active: Mapped[bool] = mapped_column(default=True)
+    detail: Mapped["UserDetail"] = relationship(back_populates="user")
 
 
 class UserDetail(Base):

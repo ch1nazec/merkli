@@ -24,6 +24,9 @@ class Settings(BaseSettings):
     postgres_host: str = Field(validate_default='POSTGRES_HOST')
     postgres_port: int = Field(validate_default='POSTGRES_PORT')
 
+    SECRET_KEY: str = Field(validate_default='SECRET_KEY')
+    ALGORITHM: str = Field(validate_default='ALGORITHM')
+
 
     @property
     def line_of_db(self):
@@ -32,5 +35,5 @@ class Settings(BaseSettings):
     model_config = SettingsConfigDict(
         env_file=ENV_PATH,
         env_file_encoding='utf-8',
-        extra='ignore',
-    )
+        extra='ignore',)
+    

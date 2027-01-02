@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f4f5fb" />
+  <title>Мини чат</title>
+  <link rel="stylesheet" href="{{ url_for('static', path='css/style.css') }}" />
+  <script type="module" src="{{ url_for('static', path='js/app.js') }}"></script>
+</head>
+<body>
+  <main class="page-shell">
+    <section class="auth-card" aria-label="Вход в Мини чат">
+      <div class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></div>
+      <p class="brand-name">мини чат</p>
+      <h1 id="form-title">{{ form_title }}</h1>
+      <p class="subtitle" id="form-subtitle">{{ form_subtitle }}</p>
+
+      <div class="tabs" role="tablist" aria-label="Авторизация или регистрация">
+        <button class="tab {{ 'is-active' if mode == 'login' else '' }}" id="login-tab" type="button"
+                role="tab" aria-selected="{{ 'true' if mode == 'login' else 'false' }}"
+                aria-controls="auth-panel">Авторизация</button>
+        <button class="tab {{ 'is-active' if mode == 'register' else '' }}" id="register-tab" type="button"
+                role="tab" aria-selected="{{ 'true' if mode == 'register' else 'false' }}"
+                aria-controls="auth-panel">Регистрация</button>
+      </div>
+
+      <div id="auth-panel" role="tabpanel" aria-labelledby="{{ 'login-tab' if mode == 'login' else 'register-tab' }}">
+        <form id="auth-form"
+              action="{{ '/auth/login' if mode == 'login' else '/auth/register' }}"
+              method="post" novalidate>
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" autocomplete="email"
+                   placeholder="you@example.com" required value="{{ email or '' }}" />
+          </div>
+          <div class="field">
+            <div class="label-row"><label for="password">Пароль</label></div>
+            <input id="password" name="password" type="password"
+                   autocomplete="{{ 'current-password' if mode == 'login' else 'new-password' }}"
+                   placeholder="Введите пароль" required />
+          </div>
+          <div class="field" id="confirm-field" {{ 'hidden' if mode != 'register' else '' }}>
+            <label for="password-confirm">Повторите пароль</label>
+            <input id="password-confirm" name="password_confirm" type="password"
+                   autocomplete="new-password" placeholder="Ещё раз пароль" />
+          </div>
+          <p class="form-message" id="form-message" aria-live="polite">{{ error or '' }}</p>
+          <button class="submit-button" type="submit">
+            <span id="submit-label">{{ 'Войти' if mode == 'login' else 'Зарегистрироваться' }}</span>
+            <span class="arrow" aria-hidden="true">↗</span>
+          </button>
+        </form>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
